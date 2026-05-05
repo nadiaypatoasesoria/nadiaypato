@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orientación Migratoria para Familias | Nadia Hediger</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Calendly widget -->
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <style>
+        :root {
+            --beige: #F5F0E8;
+            --beige-dark: #EDE5D4;
+            --beige-mid: #E8E0CE;
+            --blue: #2C4A6E;
+            --blue-light: #4A6FA5;
+            --blue-pale: #D6E4F0;
+            --grey: #6B7280;
+            --grey-light: #9CA3AF;
+            --grey-dark: #374151;
+            --white: #FFFFFF;
+            --deep: #1A2332;
+            --border: #DDD6C8;
+            --green: #2d7a4f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--beige);
+            color: var(--deep);
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(245, 240, 232, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--blue);
+            letter-spacing: 0.01em;
+        }
+
+        .nav-cta {
+            background: var(--blue);
+            color: white;
+            padding: 10px 26px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .nav-cta:hover { background: var(--blue-light); }
+
+        .nav-tagline {
+            font-size: 10px;
+            color: var(--grey-light);
+            letter-spacing: 0.02em;
+            margin-top: 3px;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding-top: 72px;
+        }
+
+        .hero-left {
+            padding: 80px 60px 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            background: var(--beige);
+        }
+
+        .hero-eyebrow {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-transform: none;
+            color: var(--blue-light);
+            margin-bottom: 18px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 50px;
+            line-height: 1.15;
+            color: var(--deep);
+            margin-bottom: 28px;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--blue);
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            line-height: 1.85;
+            color: var(--grey);
+            max-width: 420px;
+            margin-bottom: 44px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 36px;
+            margin-bottom: 44px;
+            padding: 24px 28px;
+            background: white;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            width: fit-content;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--blue);
+            font-weight: 600;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--grey-light);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            display: block;
+            margin-top: 3px;
+        }
+
+        .stat + .stat {
+            padding-left: 36px;
+            border-left: 1px solid var(--border);
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--blue);
+            color: white;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+            width: fit-content;
+            cursor: pointer;
+            border: none;
+        }
+
+        .hero-cta:hover {
+            background: var(--blue-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(44, 74, 110, 0.28);
+        }
+
+        .arrow { transition: transform 0.2s; }
+        .hero-cta:hover .arrow { transform: translateX(4px); }
+
+        .hero-right {
+            position: relative;
+            overflow: hidden;
+            background: var(--blue-pale);
+        }
+
+        .hero-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        .hero-badge {
+            position: absolute;
+            bottom: 40px;
+            left: -16px;
+            background: white;
+            padding: 16px 22px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+        }
+
+        .hero-badge-flag { font-size: 20px; margin-bottom: 5px; }
+
+        .hero-badge-text {
+            font-size: 12px;
+            color: var(--grey);
+            line-height: 1.5;
+        }
+
+        .hero-badge-text strong { color: var(--deep); }
+
+        /* HISTORIA */
+        .historia {
+            padding: 100px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--blue-light);
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            line-height: 1.2;
+            color: var(--deep);
+        }
+
+        .historia-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        .historia-img {
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(44,74,110,0.12);
+        }
+
+        .historia-img img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+            object-position: center 30%;
+            display: block;
+        }
+
+        .historia-text p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--grey);
+            margin-bottom: 18px;
+        }
+
+        .historia-text p strong { color: var(--deep); }
+
+        /* SERVICIO */
+        .servicio {
+            background: var(--blue);
+            color: white;
+            padding: 100px 80px;
+        }
+
+        .servicio-inner { max-width: 1100px; margin: 0 auto; }
+
+        .servicio-label {
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--blue-pale);
+            margin-bottom: 14px;
+            display: block;
+            opacity: 0.8;
+        }
+
+        .servicio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+            margin-top: 60px;
+        }
+
+        .servicio-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            line-height: 1.2;
+            color: white;
+        }
+
+        .servicio-intro {
+            font-size: 16px;
+            line-height: 1.85;
+            color: rgba(255,255,255,0.6);
+            margin-top: 22px;
+        }
+
+        .servicio-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 18px;
+            padding: 36px;
+        }
+
+        .sesion-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .sesion-duracion {
+            font-size: 12px;
+            color: var(--blue-pale);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 28px;
+            opacity: 0.8;
+        }
+
+        .sesion-lista {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .sesion-lista li {
+            font-size: 15px;
+            color: rgba(255,255,255,0.72);
+            padding: 11px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            display: flex;
+            gap: 12px;
+            line-height: 1.5;
+        }
+
+        .sesion-lista li:last-child { border-bottom: none; }
+
+        .sesion-lista li::before {
+            content: "→";
+            color: var(--blue-pale);
+            flex-shrink: 0;
+            opacity: 0.7;
+        }
+
+        .precio-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 24px 0;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            margin-bottom: 20px;
+        }
+
+        .precio-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            color: white;
+            line-height: 1;
+        }
+
+        .precio-num span { font-size: 22px; vertical-align: top; margin-top: 8px; display: inline-block; }
+        .precio-desc { font-size: 13px; color: rgba(255,255,255,0.4); text-align: right; }
+
+        .bonus-tag {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .bonus-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            padding: 16px 18px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .bonus-icon { font-size: 22px; flex-shrink: 0; }
+        .bonus-titulo { font-size: 14px; font-weight: 500; color: white; margin-bottom: 4px; }
+        .bonus-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+        /* TESTIMONIOS */
+        .testimonios {
+            padding: 100px 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .testimonios-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-top: 56px;
+            text-align: left;
+        }
+
+        .testimonio {
+            background: white;
+            border-radius: 16px;
+            padding: 36px;
+            border: 1px solid var(--border);
+        }
+
+        .quote-mark {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            color: var(--blue-pale);
+            line-height: 0.6;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .testimonio-text {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--grey);
+            margin-bottom: 16px;
+        }
+
+        .autor-initial {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--blue-pale);
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .testimonio-autor { display: flex; align-items: center; gap: 12px; }
+        .autor-nombre { font-weight: 500; font-size: 14px; color: var(--deep); }
+        .autor-pais { font-size: 12px; color: var(--grey-light); }
+
+        /* FORMULARIO */
+        .form-section {
+            padding: 100px 80px;
+            background: var(--beige-dark);
+        }
+
+        .form-inner { max-width: 600px; margin: 0 auto; text-align: center; }
+
+        .form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: var(--deep);
+        }
+
+        .form-title em { font-style: italic; color: var(--blue); }
+
+        .form-subtitle {
+            font-size: 16px;
+            color: var(--grey);
+            line-height: 1.75;
+            margin-bottom: 48px;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: 0 4px 40px rgba(44,74,110,0.08);
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+
+        .success-message {
+            display: none;
+            background: var(--green);
+            color: white;
+            padding: 28px 20px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .form-group { margin-bottom: 22px; }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--grey-dark);
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--beige);
+            color: var(--deep);
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--blue);
+        }
+
+        textarea { resize: vertical; min-height: 100px; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--blue);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 500;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+
+        .btn-submit:hover {
+            background: var(--blue-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(44,74,110,0.25);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .form-nota {
+            text-align: center;
+            font-size: 13px;
+            color: var(--grey-light);
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--deep);
+            color: rgba(255,255,255,0.4);
+            text-align: center;
+            padding: 40px;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        footer strong { color: rgba(255,255,255,0.7); }
+        footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+        footer a:hover { color: rgba(255,255,255,0.65); }
+
+        /* PAIN BOX */
+        .pain-box {
+            background: white;
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 22px 26px;
+            margin-bottom: 28px;
+        }
+
+        .pain-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 14px;
+        }
+
+        .pain-lista {
+            list-style: none;
+        }
+
+        .pain-lista li {
+            font-size: 14px;
+            color: var(--grey);
+            padding: 8px 0;
+            border-bottom: 1px solid var(--beige-dark);
+            display: flex;
+            gap: 10px;
+            line-height: 1.5;
+        }
+
+        .pain-lista li:last-child { border-bottom: none; }
+
+        .pain-lista li::before {
+            content: "✓";
+            color: var(--blue);
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .hero-cta-text {
+            font-size: 15px;
+            color: var(--grey-dark);
+            line-height: 1.7;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        /* BONUS PRICES */
+        .bonus-titulo {
+            font-size: 14px;
+            font-weight: 500;
+            color: white;
+            margin-bottom: 4px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bonus-precio-tachado {
+            font-size: 12px;
+            color: rgba(255,255,255,0.45);
+            text-decoration: line-through;
+        }
+
+        .bonus-gratis {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            background: #e8b84b;
+            color: #1A2332;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .estrellas {
+            color: #F4B942;
+            font-size: 16px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .autor-foto {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--blue-pale);
+            flex-shrink: 0;
+        }
+
+        .contador-box {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .contador-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+        }
+
+        .contador-timer {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #F4B942;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            line-height: 1;
+        }
+
+        .contador-sub {
+            font-size: 11px;
+            color: rgba(255,255,255,0.45);
+            margin-top: 8px;
+        }
+
+        .cta-secundario {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--blue);
+            border: 2px solid var(--blue);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 24px;
+        }
+
+        .cta-secundario:hover {
+            background: var(--blue);
+            color: white;
+        }
+
+        /* FLOATING COUNTDOWN */
+        .floating-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--deep);
+            border-top: 2px solid #F4B942;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            z-index: 999;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+        }
+
+        .floating-bar-text {
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.4;
+            flex-shrink: 0;
+        }
+
+        .floating-bar-text span {
+            display: block;
+            font-size: 10px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .floating-timer {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #F4B942;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            flex-shrink: 0;
+        }
+
+        .floating-btn {
+            background: #F4B942;
+            color: var(--deep);
+            border: none;
+            padding: 10px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .floating-btn:hover {
+            background: white;
+            transform: translateY(-1px);
+        }
+
+        /* FADE IN */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            nav { padding: 14px 20px; }
+
+            .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 0; }
+            .hero-left { padding: 72px 20px 24px; justify-content: flex-start; }
+            .hero-right { height: 380px; }
+            .hero-title { font-size: 30px; margin-bottom: 18px; }
+            .hero-eyebrow { margin-bottom: 14px; }
+            .hero-stats { gap: 20px; }
+            .pain-box { padding: 16px 18px; margin-bottom: 20px; }
+            .pain-lista li { font-size: 13px; padding: 7px 0; }
+            .hero-cta-text { font-size: 14px; margin-bottom: 18px; }
+
+            .historia, .testimonios, .form-section { padding: 50px 20px; }
+            .historia-grid, .servicio-grid, .testimonios-grid { grid-template-columns: 1fr; gap: 28px; }
+            .historia-img img { height: 240px; }
+            .historia-text p { font-size: 15px; }
+
+            .servicio { padding: 40px 20px; }
+            .servicio-title { font-size: 26px; }
+            .servicio-inner { max-width: 100%; }
+            .servicio-grid { gap: 16px; }
+            .servicio-intro { font-size: 14px; line-height: 1.6; margin-top: 8px; }
+            .sesion-titulo { font-size: 20px; }
+            .precio-num { font-size: 38px; }
+            .testimonio { padding: 18px; }
+            .testimonio-text { font-size: 12px; line-height: 1.6; margin-bottom: 12px; }
+            .quote-mark { font-size: 32px; margin-bottom: 8px; }
+            .autor-nombre { font-size: 13px; }
+            .autor-pais { font-size: 11px; }
+
+            .form-card { padding: 24px 18px; }
+            .form-title { font-size: 26px; }
+            .hero-badge { left: 14px; bottom: 18px; }
+
+            .section-title { font-size: 28px; }
+            .precio-num { font-size: 42px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div>
+        <div class="nav-logo">Nadia Hediger</div>
+        <div class="nav-tagline">Orientación Migratoria para Familias</div>
+    </div>
+    <button onclick="document.getElementById('reservar').scrollIntoView({behavior:'smooth'})" class="nav-cta">Reservar sesión</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-left">
+        <span class="hero-eyebrow" style="display:none">Orientación Migratoria para Familias</span>
+        <h1 class="hero-title">¿Querés emigrar a España y no sabés <em>cómo hacerlo bien?</em></h1>
+
+        <div style="margin-bottom:24px;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+            <iframe 
+                width="100%" 
+                height="250" 
+                src="https://www.youtube.com/embed/SO-2aat9HXk" 
+                title="¿Querés emigrar a España? Mirá esto primero" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen
+                style="display:block;">
+            </iframe>
+        </div>
+
+        <div class="pain-box">
+            <div class="pain-label">Esto es para vos si…</div>
+            <ul class="pain-lista">
+                <li>Viste mil videos en YouTube y TikTok y aún no sabés qué hacer</li>
+                <li>Te da miedo no conseguir trabajo al llegar</li>
+                <li>No sabés si vas a poder trabajar de tu oficio o profesión</li>
+                <li>No sabés cuánto dinero necesitás hasta estabilizarte</li>
+                <li>No te decidís si ir a un pueblo o una ciudad</li>
+            </ul>
+        </div>
+
+        <p class="hero-cta-text">Tengo la respuesta. Emigré como vos. Y ahora oriento a familias para que lleguen preparadas.</p>
+
+        <button onclick="document.getElementById('reservar').scrollIntoView({behavior:'smooth'})" class="hero-cta">
+            Reservar sesión <span class="arrow">→</span>
+        </button>
+    </div>
+
+    <div class="hero-right">
+        <img src="https://i.ibb.co/b5rmDm64/Imagen-Nadia.jpg" alt="Nadia Hediger" onerror="this.style.display='none'">
+        <div class="hero-badge">
+            <div class="hero-badge-flag">🇦🇷 → 🇪🇸</div>
+            <div class="hero-badge-text">
+                <strong>Córdoba, Argentina</strong><br>
+                a Alicante, España
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HISTORIA -->
+<section class="historia">
+    <div class="fade-in">
+        <span class="section-label">Mi historia</span>
+        <h2 class="section-title">Dejamos todo en Córdoba.<br>No fue fácil. Valió la pena.</h2>
+    </div>
+
+    <div class="historia-grid">
+        <div class="historia-img fade-in">
+            <img src="https://i.ibb.co/Swrm5znX/Whats-App-Image-2026-05-02-at-16-04-42.jpg" alt="Nadia y su familia en Alicante">
+        </div>
+
+        <div class="historia-text fade-in">
+            <p>Llegamos a España en abril de 2025. Yo con ciudadanía italiana, Patricio sin ella, y dos hijos. Los primeros meses fueron duros: trabajo en negro, ahorros que se iban, trámites que nadie explicaba bien.</p>
+            <p>Cometimos errores que nos costaron tiempo y dinero. Errores que vos podés evitar si llegás bien orientado.</p>
+            <p><strong>Hoy los dos trabajamos en blanco, los chicos están en la escuela, y vivimos mejor que en Córdoba.</strong> Por eso ahora oriento a familias como la mía.</p>
+            <button onclick="document.getElementById('reservar').scrollIntoView({behavior:'smooth'})" class="cta-secundario">Quiero orientación personalizada →</button>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICIO -->
+<section class="servicio">
+    <div class="servicio-inner">
+        <div class="fade-in">
+            <span class="servicio-label">El servicio</span>
+            <h2 class="servicio-title">Una hora. Tu caso.<br>Respuestas reales.</h2>
+        </div>
+
+        <div class="servicio-grid">
+            <div class="fade-in">
+                <p class="servicio-intro">No es un curso. No es un video genérico. Es una sesión de orientación personalizada donde analizo tu situación específica y te doy respuestas claras para tu familia.</p>
+            </div>
+
+            <div class="servicio-card fade-in">
+                <div class="sesion-titulo">Sesión de orientación</div>
+                <div class="sesion-duracion">1 hora · Online · Videollamada</div>
+
+                <ul class="sesion-lista">
+                    <li>Qué papeles necesita tu familia según tu situación</li>
+                    <li>Cuánto dinero necesitás hasta estabilizarte</li>
+                    <li>Cómo buscar trabajo en tu oficio o profesión</li>
+                    <li>Cómo alquilar siendo extranjero y con hijos</li>
+                    <li>Pueblo o ciudad: qué conviene según tu caso</li>
+                    <li>Qué trámites priorizar al llegar</li>
+                </ul>
+
+                <div class="precio-row">
+                    <div>
+                        <div class="precio-num"><span>€</span>50</div>
+                        <div class="precio-desc">por sesión de 1 hora</div>
+                    </div>
+                </div>
+
+                <div class="bonus-tag">🎁 3 BONUS INCLUIDOS — VALORADOS EN €33,97</div>
+
+                <div class="bonus-card">
+                    <div class="bonus-icon">📄</div>
+                    <div>
+                        <div class="bonus-titulo">
+                            PDF: Antes de hacer la maleta
+                            <span class="bonus-precio-tachado">€11,99</span>
+                            <span class="bonus-gratis">GRATIS</span>
+                        </div>
+                        <div class="bonus-desc">Lo que nadie te explica sobre emigrar a España. Errores reales, trámites clave y lo que sí o sí tenés que saber antes de salir.</div>
+                    </div>
+                </div>
+
+                <div class="bonus-card" style="margin-top: 12px;">
+                    <div class="bonus-icon">📋</div>
+                    <div>
+                        <div class="bonus-titulo">
+                            PDF: Tu CV para el mercado español
+                            <span class="bonus-precio-tachado">€11,99</span>
+                            <span class="bonus-gratis">GRATIS</span>
+                        </div>
+                        <div class="bonus-desc">Cómo adaptar tu CV para conseguir trabajo rápido en España. Formato, estructura y claves que los reclutadores españoles realmente buscan.</div>
+                    </div>
+                </div>
+
+                <div class="bonus-card" style="margin-top: 12px;">
+                    <div class="bonus-icon">🔗</div>
+                    <div>
+                        <div class="bonus-titulo">
+                            Lista de recursos esenciales
+                            <span class="bonus-precio-tachado">€9,99</span>
+                            <span class="bonus-gratis">GRATIS</span>
+                        </div>
+                        <div class="bonus-desc">Webs oficiales, teléfonos clave, organismos de extranjería y todo lo que necesitás tener a mano antes y después de llegar.</div>
+                    </div>
+                </div>
+
+                <div class="contador-box">
+        <div class="contador-label">⏳ Esta oferta con bonus expira en:</div>
+        <div class="contador-timer" id="countdown">10:00</div>
+        <div class="contador-sub">Los bonus desaparecen cuando el contador llega a cero</div>
+    </div>
+    <button onclick="document.getElementById('reservar').scrollIntoView({behavior:'smooth'})" class="btn-submit" style="margin-top:16px;" id="btnPrincipal">¡Quiero todo esto! →</button>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios">
+    <div class="fade-in">
+        <span class="section-label">Familias que orienté</span>
+        <h2 class="section-title">Lo que dicen quienes <em style="font-style:italic; color:var(--blue)">ya emigraron</em></h2>
+    </div>
+
+    <div class="testimonios-grid">
+        <div class="testimonio fade-in">
+            <div class="estrellas">★★★★★</div>
+            <p class="testimonio-text">Nadia me explicó todo con una claridad que no encontré en ningún video ni guía. Pude emigrar con tranquilidad y seguridad, sabiendo exactamente qué me esperaba.</p>
+            <div class="testimonio-autor">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" class="autor-foto" alt="Emiliano">
+                <div>
+                    <div class="autor-nombre">Emiliano</div>
+                    <div class="autor-pais">Guatemala</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonio fade-in">
+            <div class="estrellas">★★★★★</div>
+            <p class="testimonio-text">Gracias a la orientación de Nadia, supe exactamente qué papeles traer para toda mi familia. En dos meses los dos teníamos trabajo y los niños ya estaban en el colegio.</p>
+            <div class="testimonio-autor">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" class="autor-foto" alt="Lucila">
+                <div>
+                    <div class="autor-nombre">Lucila</div>
+                    <div class="autor-pais">Argentina</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align:center; margin-top: 40px;">
+        <button onclick="document.getElementById('reservar').scrollIntoView({behavior:'smooth'})" class="hero-cta">Quiero mi sesión →</button>
+    </div>
+</section>
+
+<!-- FORMULARIO -->
+<section class="form-section" id="reservar">
+    <div class="form-inner">
+        <div class="fade-in">
+            <span class="section-label">Reservar sesión</span>
+            <h2 class="form-title">¿Listo/a para emigrar<br><em>con claridad?</em></h2>
+            <p class="form-subtitle">Hacé clic abajo, pagá €50 y te redirigimos automáticamente para elegir tu horario y completar tu información.</p>
+        </div>
+
+        <div class="form-card fade-in" style="text-align:center;">
+
+            <!-- BONUS -->
+            <div style="background:#FFF8E8; border:1.5px solid #F4B942; border-radius:12px; padding:20px; margin-bottom:24px; text-align:left;">
+                <div style="font-weight:700; color:#1A2332; font-size:14px; margin-bottom:12px;">🎁 Incluido en tu sesión de €50:</div>
+                <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+                    <li style="font-size:13px; color:#374151; display:flex; gap:8px;"><span style="color:#2D7A4F; font-weight:700;">✓</span> 1 hora de orientación migratoria personalizada 1:1 por Google Meet</li>
+                    <li style="font-size:13px; color:#374151; display:flex; gap:8px;"><span style="color:#2D7A4F; font-weight:700;">✓</span> PDF "Antes de hacer la maleta" (valor €11,99)</li>
+                    <li style="font-size:13px; color:#374151; display:flex; gap:8px;"><span style="color:#2D7A4F; font-weight:700;">✓</span> PDF "Cómo adaptar tu CV al mercado laboral español" (valor €11,99)</li>
+                    <li style="font-size:13px; color:#374151; display:flex; gap:8px;"><span style="color:#2D7A4F; font-weight:700;">✓</span> PDF "Recursos útiles para emigrantes" (valor €9,99)</li>
+                </ul>
+            </div>
+
+            <!-- AVISO -->
+            <div style="background:#FFF3CD; border:2px solid #F4B942; border-radius:8px; padding:14px 18px; margin-bottom:20px;">
+                <p style="margin:0; font-size:14px; font-weight:700; color:#856404;">
+                    ⚠️ Al hacer clic serás redirigido/a a Mercado Pago para completar el pago de <strong>€50</strong>.<br>
+                    <span style="font-weight:400; font-size:13px;">Después del pago podrás elegir tu horario y completar tu información.</span>
+                </p>
+            </div>
+
+            <!-- BOTÓN PAGO -->
+            <button onclick="window.location.href='https://mpago.li/2cZp3Uq'"
+               style="display:inline-flex; align-items:center; gap:10px; background:#2C4A6E; color:white; padding:18px 40px; border-radius:50px; font-size:17px; font-weight:700; text-decoration:none; width:100%; justify-content:center; transition: all 0.3s; border:none; cursor:pointer;">
+                💳 Pagar €50 y reservar mi sesión →
+            </button>
+
+            <p style="margin-top:14px; font-size:12px; color:#6B7280;">
+                ¿Dudas? <a href="mailto:nadiaypatoasesoria@gmail.com" style="color:#2C4A6E;">nadiaypatoasesoria@gmail.com</a>
+            </p>
+
+        </div>
+    </div>
+</section>
+
+<!-- FLOATING BAR -->
+<div class="floating-bar" id="floatingBar">
+    <div class="floating-bar-text">
+        ⏳ Oferta con bonus expira en:
+        <span>Los bonus desaparecen al llegar a cero</span>
+    </div>
+    <div class="floating-timer" id="countdownFloat">10:00</div>
+    <button class="floating-btn" onclick="document.getElementById('reservar').scrollIntoView({behavior:'smooth'})">
+        ¡Quiero todo!
+    </button>
+</div>
+
+<footer>
+    <p><strong>Nadia Hediger</strong> — Orientación Migratoria para Familias</p>
+    <p>San Miguel de Salinas, Alicante, España</p>
+    <p style="margin-top:8px"><a href="mailto:nadiaypatoasesoria@gmail.com">nadiaypatoasesoria@gmail.com</a></p>
+</footer>
+
+<script>
+
+// COUNTDOWN TIMER
+function startCountdown() {
+    let totalSeconds = 10 * 60;
+
+    const timerEl = document.getElementById('countdown');
+    const timerFloat = document.getElementById('countdownFloat');
+    const btnEl = document.getElementById('btnPrincipal');
+    const floatingBtn = document.querySelector('.floating-btn');
+
+    // Add padding to body so content not hidden by floating bar
+    document.body.style.paddingBottom = '70px';
+
+    function update() {
+        totalSeconds--;
+        const mins = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        const timeStr = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+
+        if (timerEl) timerEl.textContent = timeStr;
+        if (timerFloat) timerFloat.textContent = timeStr;
+
+        if (totalSeconds <= 60) {
+            if (timerFloat) timerFloat.style.color = '#ff6b6b';
+        }
+
+        if (totalSeconds <= 0) {
+            clearInterval(interval);
+            const expired = '00:00';
+            if (timerEl) { timerEl.textContent = expired; timerEl.style.color = '#ff6b6b'; }
+            if (timerFloat) { timerFloat.textContent = expired; timerFloat.style.color = '#ff6b6b'; }
+            if (btnEl) btnEl.textContent = 'Reservar sesión sin bonus — €50 →';
+            if (floatingBtn) floatingBtn.textContent = 'Sin bonus';
+            document.querySelector('.contador-label').textContent = '⚠️ Oferta expirada';
+            document.querySelector('.contador-sub').textContent = 'Los bonus ya no están disponibles';
+        }
+    }
+
+    const interval = setInterval(update, 1000);
+}
+
+startCountdown();
+
+// ANIMACIONES
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+</script>
+</body>
+</html>

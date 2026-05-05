@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Pago confirmado! — Nadia y Pato Asesoría</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+  <style>
+    :root {
+      --blue: #2C4A6E;
+      --blue-light: #4A6FA5;
+      --blue-pale: #D6E4F0;
+      --beige: #F5F0E8;
+      --grey: #6B7280;
+      --grey-dark: #374151;
+      --deep: #1A2332;
+      --gold: #F4B942;
+      --green: #2D7A4F;
+      --white: #FFFFFF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--beige);
+      color: var(--grey-dark);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .header {
+      background: var(--deep);
+      padding: 16px 24px;
+      text-align: center;
+    }
+    .header-logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-size: 18px;
+    }
+    .header-logo span { color: var(--gold); }
+
+    /* HERO CONFIRMACION */
+    .hero {
+      background: linear-gradient(135deg, var(--deep) 0%, var(--blue) 100%);
+      padding: 48px 24px;
+      text-align: center;
+      color: white;
+    }
+
+    .check-circle {
+      width: 80px;
+      height: 80px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 36px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      opacity: 0.85;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* PASOS */
+    .steps {
+      display: flex;
+      gap: 0;
+      max-width: 700px;
+      margin: 32px auto 0;
+      padding: 0 24px;
+    }
+
+    .step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 60%;
+      right: -40%;
+      height: 2px;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      border: 2px solid rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.5);
+    }
+
+    .step-num.done {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+
+    .step-num.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #000;
+    }
+
+    .step-label {
+      font-size: 11px;
+      text-align: center;
+      opacity: 0.7;
+      line-height: 1.4;
+    }
+    .step-label.active { opacity: 1; color: var(--gold); font-weight: 600; }
+    .step-label.done { opacity: 1; color: #5dbf85; }
+
+    /* CONTENIDO PRINCIPAL */
+    .main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    /* SECCIÓN FORMULARIO */
+    .section-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+
+    .section-header {
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      color: white;
+    }
+
+    .section-header.green { background: var(--green); }
+    .section-header.blue { background: var(--blue); }
+
+    .section-num {
+      width: 28px;
+      height: 28px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .section-body {
+      padding: 24px;
+    }
+
+    /* FORMULARIO */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--deep);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--grey-dark);
+      background: #FAFAFA;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue);
+      background: white;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 8px;
+    }
+
+    .btn-submit:hover { background: #236040; transform: translateY(-1px); }
+
+    /* ÉXITO FORMULARIO */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+    .form-success .icon { font-size: 40px; margin-bottom: 12px; }
+    .form-success h3 { color: var(--green); font-size: 18px; margin-bottom: 8px; }
+    .form-success p { color: var(--grey); font-size: 14px; line-height: 1.6; }
+
+    /* CALENDLY */
+    .calendly-inline-widget {
+      min-width: 280px;
+      height: 630px;
+    }
+
+    /* BONUS */
+    .bonus-box {
+      background: linear-gradient(135deg, #FFF8E8 0%, #FFF3CD 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .bonus-title {
+      font-weight: 700;
+      color: var(--deep);
+      font-size: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bonus-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bonus-list li {
+      font-size: 13px;
+      color: var(--grey-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bonus-list li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: var(--grey);
+    }
+
+    .footer a { color: var(--blue); text-decoration: none; }
+
+    @media (max-width: 500px) {
+      .form-row { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 26px; }
+      .steps { gap: 0; }
+      .step-label { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-logo">Nadia y Pato <span>Asesoría</span></div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="check-circle">✓</div>
+  <h1>¡Pago confirmado! 🎉</h1>
+  <p>Tu sesión de orientación migratoria está casi lista. Solo faltan 2 pasos más para confirmarla completamente.</p>
+
+  <!-- PASOS -->
+  <div class="steps">
+    <div class="step">
+      <div class="step-num done">✓</div>
+      <div class="step-label done">Pago<br>completado</div>
+    </div>
+    <div class="step">
+      <div class="step-num active">2</div>
+      <div class="step-label active">Completar<br>formulario</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-label">Elegir<br>horario</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENIDO -->
+<div class="main">
+
+  <!-- BONUS -->
+  <div class="bonus-box">
+    <div class="bonus-title">🎁 Esto viene incluido en tu sesión:</div>
+    <ul class="bonus-list">
+      <li>1 hora de orientación migratoria personalizada 1:1 por Google Meet</li>
+      <li>PDF "Antes de hacer la maleta" (valor €11,99)</li>
+      <li>PDF "Cómo adaptar tu CV al mercado laboral español" (valor €11,99)</li>
+      <li>PDF "Recursos útiles para emigrantes" (valor €9,99)</li>
+
+    </ul>
+  </div>
+
+  <!-- PASO 2: FORMULARIO -->
+  <div class="section-card">
+    <div class="section-header green">
+      <div class="section-num">2</div>
+      Contame sobre tu situación
+    </div>
+    <div class="section-body">
+
+      <div id="formContainer">
+        <form id="contactForm" action="https://formspree.io/f/xdabkrvo" method="POST">
+          <input type="hidden" name="_subject" value="Nueva sesión pagada — Orientación Migratoria">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre completo *</label>
+              <input type="text" name="nombre" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" name="email" placeholder="tu@email.com" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>País de origen *</label>
+              <input type="text" name="pais" placeholder="Ej: Argentina" required>
+            </div>
+            <div class="form-group">
+              <label>¿Tenés ciudadanía europea?</label>
+              <select name="ciudadania">
+                <option value="">Seleccioná...</option>
+                <option>Sí, tengo ciudadanía europea</option>
+                <option>No, soy extracomunitario/a</option>
+                <option>En trámite</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>¿Cuál es tu principal duda o consulta? *</label>
+            <textarea name="consulta" placeholder="Contame brevemente qué necesitás saber o en qué situación estás..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">✓ Enviar y elegir mi horario →</button>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <div class="icon">✅</div>
+          <h3>¡Formulario enviado!</h3>
+          <p>Perfecto. Ahora elegí el día y horario de tu sesión en el calendario de abajo 👇</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PASO 3: CALENDLY (oculto hasta enviar formulario) -->
+  <div class="section-card" id="calendlySection" style="display:none;">
+    <div class="section-header blue">
+      <div class="section-num">3</div>
+      Elegí el día y horario de tu sesión
+    </div>
+    <div class="section-body" style="padding: 0;">
+      <div class="calendly-inline-widget"
+           data-url="https://calendly.com/nadiaypatoasesoria/orientacionmigratoria?hide_landing_page_details=1&hide_gdpr_banner=1&primary_color=2C4A6E&locale=es">
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  ¿Alguna duda? Escribime a <a href="mailto:nadiaypatoasesoria@gmail.com">nadiaypatoasesoria@gmail.com</a>
+</div>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = this;
+    const data = new FormData(form);
+
+    fetch(form.action, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    })
+    .then(response => {
+      if (response.ok) {
+        form.style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+        // Mostrar y hacer scroll al calendario
+        document.getElementById('calendlySection').style.display = 'block';
+        setTimeout(() => {
+          document.getElementById('calendlySection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 800);
+      }
+    })
+    .catch(error => console.error('Error:', error));
+  });
+</script>
+
+</body>
+</html>
